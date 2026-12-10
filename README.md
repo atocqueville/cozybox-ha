@@ -64,7 +64,7 @@ node tests/js/schedule_card.test.mjs  # test JS de la grille
 ```bash
 docker compose up -d        # http://localhost:8123
 docker compose logs -f
-docker compose restart      # après une modification du code (la version des cartes change avec FRONTEND_VERSION)
+docker compose restart      # après une modification du code ; le cache des cartes suit la version de manifest.json : l'incrémenter si le JavaScript change
 ```
 
 `.ha-config/` (config et base de HA) est ignoré par git ; les logs de `custom_components.cozybox` sont en debug.

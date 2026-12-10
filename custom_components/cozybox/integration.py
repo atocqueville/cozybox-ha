@@ -18,6 +18,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady,
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.storage import Store
+from homeassistant.loader import async_get_integration
 from homeassistant.util import dt as dt_util
 
 from .backend import AuthError, BackendError, TransientError
@@ -35,7 +36,6 @@ from .holiday import HolidayManager
 _LOGGER = logging.getLogger(__name__)
 FRONTEND_URL = f"/{DOMAIN}_static"
 FRONTEND_CARDS = ("cozybox-schedule-card.js", "cozybox-holiday-card.js", "cozybox-room-card.js")
-FRONTEND_VERSION = "1.1.13"
 PLATFORMS = [Platform.CLIMATE, Platform.NUMBER, Platform.SWITCH, Platform.SELECT, Platform.BINARY_SENSOR]
 
 START_HOLIDAY_SCHEMA = vol.Schema({vol.Required(ATTR_UNTIL): cv.datetime})
@@ -80,8 +80,10 @@ async def async_setup(hass: HomeAssistant, config: dict[str, Any]) -> bool:
     await hass.http.async_register_static_paths(
         [StaticPathConfig(FRONTEND_URL, str(Path(__file__).parent / "frontend"), cache_headers=False)]
     )
+    # La version de l'intégration (manifest.json) sert de numéro de cache : chaque release invalide celui des navigateurs.
+    version = (await async_get_integration(hass, DOMAIN)).version
     for card in FRONTEND_CARDS:
-        add_extra_js_url(hass, f"{FRONTEND_URL}/{card}?v={FRONTEND_VERSION}")
+        add_extra_js_url(hass, f"{FRONTEND_URL}/{card}?v={version}")
 
     hass.services.async_register(DOMAIN, SERVICE_START_HOLIDAY, start_holiday, schema=START_HOLIDAY_SCHEMA)
     hass.services.async_register(DOMAIN, SERVICE_STOP_HOLIDAY, stop_holiday)
