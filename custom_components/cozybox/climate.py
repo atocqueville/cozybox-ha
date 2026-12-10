@@ -104,6 +104,8 @@ class CozyboxClimate(CozyboxRadiatorEntity, ClimateEntity):
             "pilot_mode": state.pilot_mode.value if state.pilot_mode else None,
             "holiday": self.coordinator.holiday.active,
         }
+        if self.coordinator.holiday.until:
+            attrs["holiday_until"] = self.coordinator.holiday.until.isoformat()
         if state.schedule:
             attrs["schedule"] = {
                 day: [{"start": s.start, "end": s.end, "level": s.level} for s in slots]

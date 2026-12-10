@@ -101,7 +101,7 @@ const STYLE = `
            border-radius: 14px; cursor: pointer; }
   .level.on { border-color: var(--c); }
   .level .sw { flex: none; width: 14px; height: 14px; border-radius: 4px; }
-  .level .nm { font-weight: 500; white-space: nowrap; }
+  .level .nm { display: flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
   .level .short { display: none; }
   .ctl { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
   .ctl b { min-width: 3.6em; text-align: center; font-weight: 500; }

@@ -1,7 +1,7 @@
 {
   "domain": "cozybox",
   "name": "Cozybox (radiateurs Atlantic Divali)",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "codeowners": [
     "@atocqueville"
   ],
