@@ -33,10 +33,10 @@ catégorie « Intégration » > Télécharger, puis redémarrer Home Assistant. 
 **À la main** : copier `custom_components/cozybox/` dans la configuration de Home Assistant, puis redémarrer.
 
 Ensuite : Paramètres > Appareils et services > Ajouter une intégration > « Cozybox », avec l'e-mail et le mot de passe
-Cozytouch. Les radiateurs sont repris de la Cozybox du compte ; donnez-leur une zone (pièce) dans Home Assistant pour nommer
-les onglets des cartes.
+Cozytouch. Les radiateurs sont repris de la Cozybox du compte ; donnez-leur une zone (pièce) dans Home Assistant pour que
+leur nom soit lisible.
 
-Tableau de bord d'exemple : `dashboards/chauffage.yaml` (vues Gestion et Programmes ; une carte `cozybox-room-card` par
+Tableau de bord d'exemple : `dashboards/chauffage.yaml` (vue Gestion, puis une vue de programme par radiateur ; une carte `cozybox-room-card` par
 radiateur, à adapter avec vos entités).
 
 ## Code

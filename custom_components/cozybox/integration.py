@@ -35,7 +35,7 @@ from .holiday import HolidayManager
 _LOGGER = logging.getLogger(__name__)
 FRONTEND_URL = f"/{DOMAIN}_static"
 FRONTEND_CARDS = ("cozybox-schedule-card.js", "cozybox-holiday-card.js", "cozybox-room-card.js")
-FRONTEND_VERSION = "1.0.0"
+FRONTEND_VERSION = "1.1.13"
 PLATFORMS = [Platform.CLIMATE, Platform.NUMBER, Platform.SWITCH, Platform.SELECT, Platform.BINARY_SENSOR]
 
 START_HOLIDAY_SCHEMA = vol.Schema({vol.Required(ATTR_UNTIL): cv.datetime})

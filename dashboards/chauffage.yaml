@@ -1,7 +1,7 @@
 # Tableau de bord « Chauffage » : deux vues. Gestion : une carte `cozybox-room-card` par radiateur
-# (ajoutez une section par pièce) ; Programmes : la carte trouve elle-même les radiateurs Cozybox.
+# (ajoutez une section par pièce) ; Programmes : une vue par radiateur avec sa carte `cozybox-schedule-card`.
 #   Gestion    : mode (Manuel / Programme / Arrêt) et consigne de chaque pièce, puis vacances globales en bas.
-#   Programmes : éditeur de plages horaires, pleine page, un onglet par pièce.
+#   Programmes : éditeur de plages horaires, pleine page, une vue par pièce.
 #
 # Installation : Paramètres > Tableaux de bord > Ajouter > Nouveau > (ouvrir) > ⋮ > Éditeur de configuration brut,
 # puis collez ce fichier. Les cartes `cozybox-*` sont chargées par l'intégration.
@@ -27,12 +27,19 @@ views:
           - type: custom:cozybox-holiday-card
             entity: binary_sensor.holidaymodealex_mode_vacances
 
-  - title: Programmes
-    path: programmes
+  # Une vue pleine page par radiateur, avec sa carte planning (une carte = une entité ; ajoutez une vue par pièce).
+  - title: Programme Grande chambre
+    path: programme-grande-chambre
     icon: mdi:calendar-clock
     type: panel
     cards:
       - type: custom:cozybox-schedule-card
-        entities:  # ordre des onglets (sans cette liste : tous les radiateurs, par ordre alphabétique)
-          - climate.grande_chambre
-          - climate.bureau
+        entity: climate.grande_chambre
+
+  - title: Programme Bureau
+    path: programme-bureau
+    icon: mdi:calendar-clock
+    type: panel
+    cards:
+      - type: custom:cozybox-schedule-card
+        entity: climate.bureau

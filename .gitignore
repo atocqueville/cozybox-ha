@@ -8,3 +8,4 @@ uv.lock
 
 # Config HA de dev (contient le compte HA et les jetons)
 .ha-config/
+.DS_Store
