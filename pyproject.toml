@@ -1,0 +1,17 @@
+[project]
+name = "cozybox-ha"
+version = "1.0.0"
+description = "Intégration Home Assistant pour les radiateurs Atlantic Divali de la Cozybox"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

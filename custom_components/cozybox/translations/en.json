@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Atlantic Cozytouch account",
+        "description": "Same account as the Cozytouch app.",
+        "data": {"username": "Email", "password": "Password"}
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "Cozytouch refused the password for {username}.",
+        "data": {"password": "Password"}
+      }
+    },
+    "error": {
+      "invalid_auth": "Credentials refused.",
+      "cannot_connect": "Cannot reach the Cozytouch servers.",
+      "no_radiator": "No supported radiator found on this account."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Password updated."
+    }
+  },
+  "entity": {
+    "select": {"pilot_mode": {"name": "Pilot mode", "state": {
+      "manual": "Manual", "program": "Program", "off": "Off"
+    }}},
+    "binary_sensor": {"holiday": {"name": "Holiday mode"}}
+  },
+  "services": {
+    "start_holiday": {
+      "name": "Start holiday mode",
+      "description": "Puts every radiator in absence until the return date: they resume their program by themselves.",
+      "fields": {"until": {"name": "Return date", "description": "When the radiators go back to their program."}}
+    },
+    "stop_holiday": {
+      "name": "Stop holiday mode",
+      "description": "Ends the holiday mode now: the radiators go back to their program."
+    },
+    "set_schedule": {
+      "name": "Set program",
+      "description": "Replaces the slots of the given days: each day must be covered from 00:00 to 24:00 by level slots (presence day, absence, presence night), on quarter hours. Other days are kept.",
+      "fields": {"schedule": {"name": "Program", "description": "Per day, a list of start/end slots."}}
+    }
+  }
+}

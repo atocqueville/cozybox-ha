@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Compte Atlantic Cozytouch",
+        "description": "Le même compte que l'application Cozytouch.",
+        "data": {"username": "E-mail", "password": "Mot de passe"}
+      },
+      "reauth_confirm": {
+        "title": "Reconnexion",
+        "description": "Cozytouch a refusé le mot de passe de {username}.",
+        "data": {"password": "Mot de passe"}
+      }
+    },
+    "error": {
+      "invalid_auth": "Identifiants refusés.",
+      "cannot_connect": "Impossible de joindre les serveurs Cozytouch.",
+      "no_radiator": "Aucun radiateur pris en charge sur ce compte."
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà configuré.",
+      "reauth_successful": "Mot de passe mis à jour."
+    }
+  },
+  "entity": {
+    "select": {"pilot_mode": {"name": "Mode de pilotage", "state": {
+      "manual": "Manuel", "program": "Programme", "off": "Arrêt"
+    }}},
+    "binary_sensor": {"holiday": {"name": "Mode vacances"}}
+  },
+  "services": {
+    "start_holiday": {
+      "name": "Démarrer le mode vacances",
+      "description": "Met tous les radiateurs en absence jusqu'à la date de retour : ils reprennent seuls leur programme.",
+      "fields": {"until": {"name": "Date de retour", "description": "Quand les radiateurs reprennent leur programme."}}
+    },
+    "stop_holiday": {
+      "name": "Arrêter le mode vacances",
+      "description": "Termine les vacances maintenant : les radiateurs reprennent leur programme."
+    },
+    "set_schedule": {
+      "name": "Modifier le programme",
+      "description": "Remplace les plages des jours indiqués : chaque jour doit être couvert de 00:00 à 24:00 par des plages de niveau (présence jour, absence, présence nuit), au quart d'heure. Les autres jours sont conservés.",
+      "fields": {"schedule": {"name": "Programme", "description": "Par jour, une liste de plages début / fin."}}
+    }
+  }
+}

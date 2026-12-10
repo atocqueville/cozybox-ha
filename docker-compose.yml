@@ -1,0 +1,17 @@
+# HA jetable pour développer l'intégration. Interface sur http://localhost:8123
+#   docker compose up -d      démarrer
+#   docker compose logs -f    suivre les logs
+#   docker compose restart    recharger l'intégration après une modification
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: ha-cozybox-dev
+    ports:
+      - "8123:8123"
+    environment:
+      TZ: Europe/Paris
+    volumes:
+      - ./.ha-config:/config
+      - ./custom_components/cozybox:/config/custom_components/cozybox
+      - ./dashboards:/config/dashboards:ro
+    restart: "no"

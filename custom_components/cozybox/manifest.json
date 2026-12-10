@@ -1,0 +1,21 @@
+{
+  "domain": "cozybox",
+  "name": "Cozybox (radiateurs Atlantic Divali)",
+  "version": "1.0.0",
+  "codeowners": [
+    "@atocqueville"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/atocqueville/cozybox-ha",
+  "issue_tracker": "https://github.com/atocqueville/cozybox-ha/issues",
+  "iot_class": "cloud_polling",
+  "integration_type": "hub",
+  "loggers": [
+    "custom_components.cozybox"
+  ],
+  "requirements": [],
+  "dependencies": [
+    "http",
+    "frontend"
+  ]
+}

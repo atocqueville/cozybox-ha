@@ -1,0 +1,22 @@
+start_holiday:
+  fields:
+    until:
+      required: true
+      example: "2026-12-27 18:00:00"
+      selector:
+        datetime:
+
+stop_holiday:
+
+set_schedule:
+  target:
+    entity:
+      integration: cozybox
+      domain: climate
+  fields:
+    schedule:
+      required: true
+      # Chaque jour doit être couvert de 00:00 à 24:00 ; level : presence_day | absence | presence_night
+      example: '{"monday": [{"start": "00:00", "end": "07:30", "level": "absence"}, {"start": "07:30", "end": "23:00", "level": "presence_day"}, {"start": "23:00", "end": "24:00", "level": "absence"}]}'
+      selector:
+        object:

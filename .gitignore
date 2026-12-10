@@ -1,0 +1,10 @@
+# Exports et captures : contiennent des données personnelles (adresse, identifiants de box)
+exports/
+captures/
+.env
+.venv/
+__pycache__/
+uv.lock
+
+# Config HA de dev (contient le compte HA et les jetons)
+.ha-config/
